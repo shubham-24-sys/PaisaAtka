@@ -1,0 +1,13 @@
+{
+  "name": "paisaatka",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/security.test.js tests/api.integration.test.js",
+    "test:security": "node --test tests/security.test.js",
+    "test:integration": "node --test tests/api.integration.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

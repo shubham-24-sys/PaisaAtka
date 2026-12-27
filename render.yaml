@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: paisaatka
+    runtime: node
+    buildCommand: "true"
+    startCommand: npm start
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: DB_MODE
+        sync: false
+      - key: ADMIN_KEY
+        sync: false

@@ -1,0 +1,21 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: |
+          node --check server.js
+          node --check store.js
+          for f in public/*.js tests/*.js; do node --check "$f"; done
+      - run: |
+          npm start &
+          sleep 3
+          node eval.js | tee out.txt
+          grep -q "8/8 correct" out.txt
+          node test-live.js | tee live.txt
+          grep -q "OK case saved" live.txt
+      - run: npm test
